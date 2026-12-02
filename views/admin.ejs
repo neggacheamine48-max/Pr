@@ -1,0 +1,60 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2 { color: #333; margin-top: 30px; }
+        nav { margin-bottom: 20px; background: #0056b3; padding: 10px; border-radius: 5px; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f9f9f9; margin-bottom: 10px; padding: 15px; border-left: 4px solid #0056b3; display: flex; justify-content: space-between; align-items: center; }
+        form { background: #f9f9f9; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px; margin: 5px 0 15px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #0056b3; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        button:hover { background-color: #004494; }
+        .delete-btn { background-color: #dc3545; }
+        .delete-btn:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/announcements">All Announcements</a>
+            <a href="/admin">Admin Login</a>
+        </nav>
+        <h1>Admin Panel</h1>
+        
+        <h2>Add Announcement</h2>
+        <form action="/admin/add" method="POST">
+            <label>Title:</label>
+            <input type="text" name="title" placeholder="Enter announcement title" required>
+            <label>Content:</label>
+            <input type="text" name="content" placeholder="Enter announcement content" required>
+            <button type="submit">Add Announcement</button>
+        </form>
+
+        <h2>Manage Announcements</h2>
+        <ul>
+            <% announcements.forEach(a => { %>
+                <li>
+                    <div>
+                        <b><%= a.title %></b><br>
+                        <span style="font-size: 14px; color: #555;"><%= a.content %></span>
+                    </div>
+                    <form action="/admin/delete/<%= a.id %>" method="POST" style="margin: 0; padding: 0; background: none;">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>

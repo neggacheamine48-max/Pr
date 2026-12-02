@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>University Home</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        nav { margin-bottom: 20px; background: #0056b3; padding: 10px; border-radius: 5px; }
+        nav a { color: white; text-decoration: none; margin-right: 15px; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f9f9f9; margin-bottom: 10px; padding: 15px; border-left: 4px solid #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/announcements">All Announcements</a>
+            <a href="/admin">Admin Login</a>
+        </nav>
+        <h1>Welcome to Fictional University</h1>
+        <h2>Recent Announcements</h2>
+        <ul>
+            <% announcements.forEach(a => { %>
+                <li><b><%= a.title %></b><br><%= a.content %></li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>
