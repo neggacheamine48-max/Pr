@@ -32,7 +32,7 @@ app.get('/announcements', async (req, res) => {
 
 app.get('/admin', async (req, res) => {
   if (req.query.pass !== ADMIN_PASSWORD) {
-    return res.send(
+    return res.send(`
       <!DOCTYPE html>
        <html>
         <head>
@@ -86,7 +86,7 @@ app.get('/admin', async (req, res) => {
       </div>
      </body>
      </html>
-    );
+    `);
   }
   const anns = await pool.query("SELECT * FROM announcements ORDER BY id DESC");
   res.render('admin', { announcements: anns.rows });
