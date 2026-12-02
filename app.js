@@ -7,11 +7,10 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 
 const pool = new Pool({
-  user: 'admin',
-  host: 'university-db', 
-  database: 'university_db',
-  password: 'password123',
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
 
 const ADMIN_PASSWORD = "admin123";
